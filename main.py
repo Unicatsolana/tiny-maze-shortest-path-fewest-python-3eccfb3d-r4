@@ -1,8 +1,8 @@
 import os
 import re
-for name in os.listdir("/input"):
-    file = open("/output/" + name[:-2] + 'out', 'w')
-    for line in re.split(r'\d+', open("/input/" + name).read())[3::2]:
+for name in os.listdir('/input'):
+    file = open('/output/' + name[:-2] + 'out', 'w')
+    for line in re.split(r'\d+', open('/input/' + name).read())[3::2]:
         w = line.find('\n', 1)
         line += '#' * w
         value = {line.find('E')}
