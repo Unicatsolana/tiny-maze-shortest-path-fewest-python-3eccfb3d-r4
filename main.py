@@ -1,15 +1,25 @@
 import os
 import re
-for name in os.listdir('/input'):
-    out = open('/output/' + name[:-2] + 'out', 'w')
-    for data in re.split(r'\d+', open('/input/' + name).read())[3::2]:
-        w = data.find('\n', 1)
-        data += '#' * w
-        s = data.find('S')
-        e = data.find('E')
-        q = p = {e}
-        d = 0
-        while q and s not in q:
-            q, p = {x + i for x in q for i in (1, -1, w, -w) if data[x + i] > '#'} - p, q
-            d += 1
-        print(q and d or -1, file=out)
+
+for name in os.listdir("/input"):
+    output = open("/output/" + name[:-2] + "out", "w")
+    text = open("/input/" + name).read()
+    for maze in re.split(r"\d+", text)[3::2]:
+        width = maze.find("\n", 1)
+        maze += "#" * width
+        start = maze.find("S")
+        end = maze.find("E")
+        steps = (1, -1, width, -width)
+        frontier = {end}
+        previous = frontier
+        distance = 0
+        while frontier and start not in frontier:
+            frontier, previous = {
+                cell + step
+                for cell in frontier
+                for step in steps
+                if maze[cell + step] > "#"
+            } - previous, frontier
+            distance += 1
+        print(distance if frontier else -1, file=output)
+    output.close()
