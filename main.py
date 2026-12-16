@@ -1,14 +1,10 @@
-import os
-import re
-for name in os.listdir('/input'):
-    file = open('/output/' + name[:-2] + 'out', 'w')
-    for line in re.split(r'\d+', open('/input/' + name).read())[3::2]:
-        w = line.find('\n', 1)
-        line += '#' * w
-        value = {line.find('E')}
-        key = set()
-        msg = 0
-        while value and line.find('S') not in value:
-            value, key = {index+type for index in value for type in (-1, 1, -w, w) if line[index+type] > '#'} - key, value
-            msg += 1
-        print(-1 if not value else msg, file=file)
+import os,re
+name=os.listdir('/input')[0]
+os.makedirs('/output',exist_ok=True)
+output=open('/output/'+name[:-2]+'out','w')
+for maze in re.split(r'\d+\s\d+\n',open('/input/'+name).read()+'\n')[1:]:
+ maze='#'*(width:=maze.index('\n')+1)+maze+'#'*width
+ start,distance=maze.index('S'),0;frontier=previous={maze.index('E')}
+ while frontier and start not in frontier:
+  previous,frontier=frontier,{cell+step for cell in frontier for step in(-1,1,-width,width)if maze[cell+step]in'.SE'}-previous;distance+=1
+ print(distance if frontier else-1,file=output)
